@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <nav class="navbar">
+        <div class="logo" onclick="app.navigate('home')">Aura Events</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="app.navigate('home')">Home</a></li>
+            <li id="nav-create-event" class="hidden"><a href="#" onclick="app.navigate('create')">Create Event</a></li>
+            
+            <!-- Auth Links -->
+            <li id="nav-login"><a href="#" onclick="app.navigate('login')">Login</a></li>
+            <li id="nav-register"><a href="#" onclick="app.navigate('register')">Register</a></li>
+            
+            <li id="nav-profile" class="hidden" style="color: var(--secondary-color); font-weight: bold;"></li>
+            <li id="nav-logout" class="hidden"><a href="#" onclick="app.logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main id="app-container">
+        <!-- Login View -->
+        <section id="view-login" class="view">
+            <div class="form-container glass-panel">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p style="margin-top: 1rem; text-align: center;">
+                        <a href="#" style="color: var(--text-muted); font-size: 0.9rem;" onclick="app.navigate('forgot-password')">Forgot Password?</a>
+                    </p>
+                    <p style="margin-top: 1rem; text-align: center;">Don't have an account? <a href="#" style="color: var(--primary-color);" onclick="app.navigate('register')">Register</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Forgot Password View -->
+        <section id="view-forgot-password" class="view">
+            <div class="form-container glass-panel">
+                <h2>Reset Password</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Enter your email address to receive a password reset link.</p>
+                <form id="forgot-password-form">
+                    <div class="input-group">
+                        <label for="forgot-email">Email Address</label>
+                        <input type="email" id="forgot-email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Reset Link</button>
+                    <p style="margin-top: 1rem; text-align: center;"><a href="#" style="color: var(--primary-color);" onclick="app.navigate('login')">Back to Login</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Reset Password View -->
+        <section id="view-reset-password" class="view">
+            <div class="form-container glass-panel">
+                <h2>Set New Password</h2>
+                <form id="reset-password-form">
+                    <input type="hidden" id="reset-token">
+                    <div class="input-group">
+                        <label for="reset-new-password">New Password</label>
+                        <input type="password" id="reset-new-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Register View -->
+        <section id="view-register" class="view">
+            <div class="form-container glass-panel">
+                <h2>Register</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-role">Role</label>
+                        <select id="reg-role" style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
+                            <option value="user" style="color: black;">Regular User</option>
+                            <option value="planner" style="color: black;">Event Planner</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p style="margin-top: 1rem; text-align: center;">Already have an account? <a href="#" style="color: var(--primary-color);" onclick="app.navigate('login')">Login</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Home View -->
+        <section id="view-home" class="view">
+            <header class="hero">
+                <h1>Discover Unforgettable Experiences</h1>
+                <p>Book tickets for premium events, weddings, and college fests.</p>
+            </header>
+            <div class="events-grid" id="events-grid">
+                <!-- Events will be populated here by JS -->
+            </div>
+        </section>
+
+        <!-- Create Event View (Planners only) -->
+        <section id="view-create" class="view">
+            <div class="form-container glass-panel">
+                <h2>Create New Event</h2>
+                <form id="create-event-form">
+                    <div class="input-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" rows="3" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="event-date">Date & Time</label>
+                        <input type="datetime-local" id="event-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="event-location">Location</label>
+                        <input type="text" id="event-location" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="event-capacity">Capacity</label>
+                        <input type="number" id="event-capacity" min="1" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Publish Event</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Edit Event View (Planners only) -->
+        <section id="view-edit" class="view">
+            <div class="form-container glass-panel">
+                <h2>Edit Event</h2>
+                <form id="edit-event-form">
+                    <input type="hidden" id="edit-event-id">
+                    <div class="input-group">
+                        <label for="edit-event-title">Event Title</label>
+                        <input type="text" id="edit-event-title" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-event-description">Description</label>
+                        <textarea id="edit-event-description" rows="3" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-event-date">Date & Time</label>
+                        <input type="datetime-local" id="edit-event-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-event-location">Location</label>
+                        <input type="text" id="edit-event-location" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-event-capacity">Capacity</label>
+                        <input type="number" id="edit-event-capacity" min="1" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                    <button type="button" class="btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="app.navigate('home')">Cancel</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Event Details & Booking View -->
+        <section id="view-details" class="view">
+            <div class="details-container glass-panel">
+                <button class="btn-back" onclick="app.navigate('home')">← Back to Events</button>
+                <div id="event-details-content">
+                    <!-- Event Details loaded here -->
+                </div>
+                <hr class="divider">
+                <div class="booking-section">
+                    <h3>Book Your Ticket</h3>
+                    <div id="booking-login-msg" class="hidden" style="color: var(--secondary-color); margin-bottom: 1rem;">
+                        Please <a href="#" onclick="app.navigate('login')" style="color: white; text-decoration: underline;">log in</a> to book a ticket.
+                    </div>
+                    <form id="book-ticket-form">
+                        <input type="hidden" id="book-event-id">
+                        <div class="input-group">
+                            <label for="attendee-name">Full Name</label>
+                            <input type="text" id="attendee-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="attendee-email">Email Address</label>
+                            <input type="email" id="attendee-email" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Confirm Booking</button>
+                    </form>
+                    <div id="booking-success" class="hidden">
+                        <p class="success-msg">Ticket booked successfully! Please check your email for the QR code.</p>
+                        <button id="btn-view-admin" class="btn-secondary hidden" onclick="app.viewAttendees()">View Attendees (Admin)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendee List & Check-in View (Planners only) -->
+        <section id="view-attendees" class="view">
+            <div class="admin-container glass-panel">
+                <button class="btn-back" onclick="app.navigate('home')">← Back to Events</button>
+                <h2>Attendee Management</h2>
+                <div class="attendee-stats" id="attendee-stats">
+                    <!-- Stats loaded here -->
+                </div>
+                
+                <div class="manual-checkin">
+                    <input type="text" id="manual-ticket-id" placeholder="Enter Ticket ID...">
+                    <button class="btn-secondary" onclick="app.manualCheckin()">Manual Check-in</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="attendees-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Ticket ID</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendees-list">
+                            <!-- Attendees populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
